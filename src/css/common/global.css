@@ -1,4 +1,6 @@
 body{
   font-family: "微软雅黑";
-  color:#333;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

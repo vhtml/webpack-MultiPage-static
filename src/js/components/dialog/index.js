@@ -6,6 +6,12 @@ var html = require('./tmpl/dialog.html')
 /* eslint-disable no-undef */
 module.exports = function () {
   var $dialog = $(html).clone()
+
+  // 检查是否有自定义弹窗图片
+  if (window.customDialogImage) {
+    $dialog.find('.img').attr('src', window.customDialogImage)
+  }
+
   $dialog.find('.close').on('click', function () {
     $dialog.fadeOut(function () {
       $(this).remove()
