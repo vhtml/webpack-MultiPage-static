@@ -1,0 +1,47 @@
+:root {
+  --primary-color: #677D7C;
+  --primary-light: #A8B8B7;
+  --primary-dark: #4A5A59;
+  --bg-color: #ffffff;
+  --bg-light: #f5f5f5;
+  --text-color: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="pink"] {
+  --primary-color: #FF69B4;
+  --primary-light: #FFB6C1;
+  --primary-dark: #DB7093;
+  --bg-color: #FFF0F5;
+  --bg-light: #FFE4E1;
+  --text-color: #8B008B;
+  --text-light: #C71585;
+  --border-color: #FFB6C1;
+  --shadow-color: rgba(255, 105, 180, 0.2);
+}
+
+[data-theme="blue"] {
+  --primary-color: #4169E1;
+  --primary-light: #87CEEB;
+  --primary-dark: #0000CD;
+  --bg-color: #F0F8FF;
+  --bg-light: #E6F3FF;
+  --text-color: #00008B;
+  --text-light: #4169E1;
+  --border-color: #87CEEB;
+  --shadow-color: rgba(65, 105, 225, 0.2);
+}
+
+[data-theme="yellow"] {
+  --primary-color: #FFD700;
+  --primary-light: #FFEC8B;
+  --primary-dark: #DAA520;
+  --bg-color: #FFFFF0;
+  --bg-light: #FFFACD;
+  --text-color: #8B4513;
+  --text-light: #CD853F;
+  --border-color: #FFEC8B;
+  --shadow-color: rgba(255, 215, 0, 0.2);
+}

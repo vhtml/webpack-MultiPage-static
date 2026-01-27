@@ -2,7 +2,9 @@
   position: fixed;
   display: none;
   left: 0;top:0;right:0;bottom:0;
-  background-color: rgba(0,0,0,.5);
+  background-color: var(--shadow-color);
+  transition: background-color 0.3s ease;
+  z-index: 2000;
 }
 .v-dialog .close{
   position: absolute;
@@ -14,9 +16,17 @@
   text-align: center;
   line-height: 40px;
   font-size: 40px;
-  color:#666;
-  background-color: rgba(255,255,255,.8);
+  color: var(--text-color);
+  background-color: var(--bg-color);
   cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  z-index: 2001;
+}
+.v-dialog .close:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: rotate(90deg);
 }
 .v-dialog .img{
   position: absolute;
@@ -24,4 +34,13 @@
   top:0;right: 0;bottom:0;left: 0;
   max-width: 90%;
   max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+.sidebar:not(.collapsed) ~ .v-dialog .close {
+  right: 340px;
+}
+.sidebar:not(.collapsed) ~ .v-dialog .img {
+  max-width: calc(90% - 320px);
+  right: 320px;
 }
