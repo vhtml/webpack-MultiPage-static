@@ -1,0 +1,48 @@
+<div class="sidebar" id="customSidebar">
+  <div class="sidebar-header">
+    <h3>主题设置</h3>
+    <span class="sidebar-toggle" id="sidebarToggle">&times;</span>
+  </div>
+  
+  <div class="sidebar-content">
+    <div class="sidebar-section">
+      <h4>主题颜色</h4>
+      <div class="theme-buttons">
+        <button class="theme-btn" data-theme="default">默认</button>
+        <button class="theme-btn theme-pink" data-theme="pink">粉色系</button>
+        <button class="theme-btn theme-blue" data-theme="blue">蓝色系</button>
+        <button class="theme-btn theme-yellow" data-theme="yellow">黄色系</button>
+      </div>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>修改文字</h4>
+      <input type="text" class="text-input" id="textInput" placeholder="输入要显示的文字">
+      <button class="action-btn" id="applyTextBtn">应用文字</button>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>修改页面图片</h4>
+      <input type="file" class="file-input" id="pageImageInput" accept="image/*">
+      <button class="action-btn" id="applyPageImageBtn">应用页面图片</button>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>修改弹窗图片</h4>
+      <input type="file" class="file-input" id="dialogImageInput" accept="image/*">
+      <button class="action-btn" id="applyDialogImageBtn">应用弹窗图片</button>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>历史修改记录</h4>
+      <div class="history-list" id="historyList">
+        <p class="no-history">暂无修改记录</p>
+      </div>
+      <button class="action-btn" id="clearHistoryBtn">清空记录</button>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar-trigger" id="sidebarTrigger">
+  <span>设置</span>
+</div>
