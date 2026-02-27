@@ -1,8 +1,19 @@
+@btn-default: #677D7C;
+@btn-pink: #e91e63;
+@btn-blue: #2196f3;
+@btn-yellow: #ff9800;
+
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
+
 .text{
   padding: 20px 0;
   font-size: 18px;
-  color:#f63;
+  color: #f63;
+  transition: color 0.3s;
 }
+
 .btn{
   width: 120px;
   height: 36px;
@@ -14,7 +25,86 @@
   box-shadow: 0 1px 3px #999;
   font-size: 16px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
+
+.btn:hover {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px #999;
+}
+
+.g-bd .btn {
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+body.theme-pink {
+  background-color: #fff5f7;
+  color: #8b4557;
+  
+  .text {
+    color: #ad5370;
+  }
+  
+  .g-bd .btn {
+    background-color: @btn-pink;
+  }
+  
+  .g-bd .btn:hover {
+    background-color: darken(@btn-pink, 5%);
+  }
+  
+  .g-bd .btn:active {
+    background-color: darken(@btn-pink, 10%);
+  }
+}
+
+body.theme-blue {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  
+  .text {
+    color: #1976d2;
+  }
+  
+  .g-bd .btn {
+    background-color: @btn-blue;
+  }
+  
+  .g-bd .btn:hover {
+    background-color: darken(@btn-blue, 5%);
+  }
+  
+  .g-bd .btn:active {
+    background-color: darken(@btn-blue, 10%);
+  }
+}
+
+body.theme-yellow {
+  background-color: #fffde7;
+  color: #f57f17;
+  
+  .text {
+    color: #fb8c00;
+  }
+  
+  .g-bd .btn {
+    background-color: @btn-yellow;
+  }
+  
+  .g-bd .btn:hover {
+    background-color: darken(@btn-yellow, 5%);
+  }
+  
+  .g-bd .btn:active {
+    background-color: darken(@btn-yellow, 10%);
+  }
+}
+
 .img{
   margin-top: 20px;
 }

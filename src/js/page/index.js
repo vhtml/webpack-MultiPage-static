@@ -1,16 +1,25 @@
-// 引入css
 require('../../css/lib/reset.css')
 require('../../css/common/global.css')
 require('../../css/common/grid.css')
 require('../../css/page/index.less')
+require('../components/sidebar/sidebar.css')
+
+var Sidebar = require('../components/sidebar/index.js')
+
+Sidebar.init()
+
+var currentData = Sidebar.getCurrentData()
 
 /* eslint-disable no-undef */
-$('.g-bd').append('<p class="text">这是由js生成的一句话。</p>')
+$('.g-bd').append('<p class="text">' + currentData.text + '</p>')
 
-// 增加事件
+if (currentData.pageImg && currentData.pageImg !== require('../../img/4.png')) {
+  $('.g-bd .img img').attr('src', currentData.pageImg)
+}
+
 $('.btn').click(function () {
   require.ensure(['../components/dialog/index.js'], function (require) {
     var Dialog = require('../components/dialog/index.js')
-    new Dialog()
+    new Dialog(Sidebar.getDialogImg())
   })
 })
