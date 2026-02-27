@@ -1,0 +1,86 @@
+:root {
+  --primary-color: #677D7C;
+  --primary-light: #8a9e9d;
+  --primary-dark: #4a5c5b;
+  --bg-color: #f5f5f5;
+  --text-color: #333;
+  --text-light: #666;
+  --border-color: #ddd;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --hover-bg: rgba(103, 125, 124, 0.1);
+  --active-bg: rgba(103, 125, 124, 0.2);
+}
+
+[data-theme="pink"] {
+  --primary-color: #e91e63;
+  --primary-light: #f48fb1;
+  --primary-dark: #c2185b;
+  --bg-color: #fce4ec;
+  --text-color: #880e4f;
+  --text-light: #ad1457;
+  --border-color: #f8bbd9;
+  --shadow-color: rgba(233, 30, 99, 0.2);
+  --hover-bg: rgba(233, 30, 99, 0.1);
+  --active-bg: rgba(233, 30, 99, 0.2);
+}
+
+[data-theme="blue"] {
+  --primary-color: #2196f3;
+  --primary-light: #64b5f6;
+  --primary-dark: #1565c0;
+  --bg-color: #e3f2fd;
+  --text-color: #0d47a1;
+  --text-light: #1976d2;
+  --border-color: #bbdefb;
+  --shadow-color: rgba(33, 150, 243, 0.2);
+  --hover-bg: rgba(33, 150, 243, 0.1);
+  --active-bg: rgba(33, 150, 243, 0.2);
+}
+
+[data-theme="yellow"] {
+  --primary-color: #ff9800;
+  --primary-light: #ffb74d;
+  --primary-dark: #e65100;
+  --bg-color: #fff3e0;
+  --text-color: #e65100;
+  --text-light: #f57c00;
+  --border-color: #ffe0b2;
+  --shadow-color: rgba(255, 152, 0, 0.2);
+  --hover-bg: rgba(255, 152, 0, 0.1);
+  --active-bg: rgba(255, 152, 0, 0.2);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-btn {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.theme-btn:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.theme-btn:active {
+  background-color: var(--primary-dark);
+  transform: translateY(0);
+  box-shadow: 0 1px 2px var(--shadow-color);
+}
+
+.theme-btn.active {
+  background-color: var(--primary-dark);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}

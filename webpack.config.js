@@ -110,7 +110,7 @@ module.exports = {
   devServer: {
     contentBase: './',
     host: 'localhost',
-    port: 9090,
+    port: 3001,
     inline: true,
     hot: true
   }

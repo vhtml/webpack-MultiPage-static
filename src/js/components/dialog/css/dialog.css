@@ -1,12 +1,17 @@
-.v-dialog{
+.v-dialog {
   position: fixed;
   display: none;
-  left: 0;top:0;right:0;bottom:0;
-  background-color: rgba(0,0,0,.5);
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1500;
 }
-.v-dialog .close{
+
+.v-dialog .close {
   position: absolute;
-  top:20px;
+  top: 20px;
   right: 20px;
   width: 40px;
   height: 40px;
@@ -14,14 +19,28 @@
   text-align: center;
   line-height: 40px;
   font-size: 40px;
-  color:#666;
-  background-color: rgba(255,255,255,.8);
+  color: var(--text-color);
+  background-color: rgba(255, 255, 255, 0.9);
   cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px var(--shadow-color);
 }
-.v-dialog .img{
+
+.v-dialog .close:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.v-dialog .img {
   position: absolute;
-  margin:auto;
-  top:0;right: 0;bottom:0;left: 0;
+  margin: auto;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   max-width: 90%;
   max-height: 90%;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
