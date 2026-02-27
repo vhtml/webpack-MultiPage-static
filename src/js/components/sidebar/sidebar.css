@@ -1,0 +1,245 @@
+.theme-btn-group {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+}
+
+.theme-btn {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+}
+
+.theme-btn.active {
+  border-color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.theme-btn-default {
+  background: linear-gradient(135deg, #fff 50%, #677D7C 50%);
+}
+
+.theme-btn-pink {
+  background: linear-gradient(135deg, #fff5f7 50%, #e91e63 50%);
+}
+
+.theme-btn-blue {
+  background: linear-gradient(135deg, #e3f2fd 50%, #2196f3 50%);
+}
+
+.theme-btn-yellow {
+  background: linear-gradient(135deg, #fffde7 50%, #ff9800 50%);
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 80px;
+  background: #677D7C;
+  background: var(--btn-bg, #677D7C);
+  color: #fff;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  z-index: 999;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.sidebar-toggle:hover {
+  opacity: 0.9;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  transition: right 0.3s ease;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.sidebar-close {
+  width: 28px;
+  height: 28px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.sidebar-close:hover {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.sidebar h2 {
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+  font-size: 18px;
+  color: #333;
+}
+
+.sidebar-section {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+}
+
+.sidebar-section h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #666;
+  font-weight: normal;
+}
+
+.sidebar-section input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.sidebar-section input[type="text"]:focus {
+  outline: none;
+  border-color: #677D7C;
+}
+
+.sidebar-section .sidebar-btn {
+  margin-top: 10px;
+  width: 100%;
+  height: 36px;
+  background: #677D7C;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.sidebar-section .sidebar-btn:hover {
+  opacity: 0.9;
+}
+
+.sidebar-section .preview-img {
+  max-width: 100%;
+  max-height: 100px;
+  display: block;
+  margin: 10px auto;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+.sidebar-section .file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  cursor: pointer;
+  text-align: center;
+  line-height: 36px;
+}
+
+.sidebar-section .file-input-wrapper input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.history-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.history-item {
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+  background: #fafafa;
+}
+
+.history-item:hover {
+  background: #f0f0f0;
+  border-color: #ccc;
+}
+
+.history-item.active {
+  border-color: #677D7C;
+  background: #f5f5f5;
+}
+
+.history-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.history-actions .sidebar-btn {
+  flex: 1;
+  margin-top: 0;
+}
