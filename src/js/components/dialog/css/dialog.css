@@ -3,6 +3,7 @@
   display: none;
   left: 0;top:0;right:0;bottom:0;
   background-color: rgba(0,0,0,.5);
+  z-index: 2000;
 }
 .v-dialog .close{
   position: absolute;
@@ -14,9 +15,18 @@
   text-align: center;
   line-height: 40px;
   font-size: 40px;
-  color:#666;
+  color: #666;
   background-color: rgba(255,255,255,.8);
   cursor: pointer;
+  z-index: 2001;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.v-dialog .close:hover{
+  background-color: rgba(255,255,255,1);
+  transform: scale(1.05);
+}
+.v-dialog .close:active{
+  transform: scale(0.95);
 }
 .v-dialog .img{
   position: absolute;
