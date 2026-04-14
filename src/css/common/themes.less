@@ -1,0 +1,129 @@
+:root {
+  --bg-color: #fff;
+  --text-color: #333;
+  --btn-bg: #677D7C;
+  --btn-hover-bg: #5a6e6d;
+  --btn-active-bg: #4a5e5d;
+  --btn-text: #fff;
+  --accent-color: #677D7C;
+  --accent-light: #e8ecec;
+  --sidebar-bg: #f5f5f5;
+  --sidebar-border: #ddd;
+  --input-border: #ccc;
+  --input-focus-border: #677D7C;
+}
+
+[data-theme="pink"] {
+  --bg-color: #fff5f8;
+  --text-color: #4a3a40;
+  --btn-bg: #e91e8c;
+  --btn-hover-bg: #d81b7a;
+  --btn-active-bg: #c2186a;
+  --btn-text: #fff;
+  --accent-color: #e91e8c;
+  --accent-light: #ffe8f2;
+  --sidebar-bg: #fff0f5;
+  --sidebar-border: #ffcce0;
+  --input-border: #ffb3d1;
+  --input-focus-border: #e91e8c;
+}
+
+[data-theme="blue"] {
+  --bg-color: #f5f9ff;
+  --text-color: #2c3e50;
+  --btn-bg: #2196f3;
+  --btn-hover-bg: #1976d2;
+  --btn-active-bg: #1565c0;
+  --btn-text: #fff;
+  --accent-color: #2196f3;
+  --accent-light: #e3f2fd;
+  --sidebar-bg: #ebf5ff;
+  --sidebar-border: #b3d9ff;
+  --input-border: #99ccff;
+  --input-focus-border: #2196f3;
+}
+
+[data-theme="yellow"] {
+  --bg-color: #fffde7;
+  --text-color: #5d4037;
+  --btn-bg: #ffc107;
+  --btn-hover-bg: #ffb300;
+  --btn-active-bg: #ffa000;
+  --btn-text: #333;
+  --accent-color: #ffc107;
+  --accent-light: #fff9c4;
+  --sidebar-bg: #fff8e1;
+  --sidebar-border: #ffe082;
+  --input-border: #ffd54f;
+  --input-focus-border: #ffc107;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--btn-hover-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  background-color: var(--btn-active-bg);
+  transform: scale(0.98);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.text {
+  color: var(--text-color);
+}
+
+.sidebar {
+  background-color: var(--sidebar-bg);
+  border-color: var(--sidebar-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.sidebar input[type="text"],
+.sidebar textarea {
+  border-color: var(--input-border);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: border-color 0.2s ease;
+}
+
+.sidebar input[type="text"]:focus,
+.sidebar textarea:focus {
+  border-color: var(--input-focus-border);
+  outline: none;
+}
+
+.theme-btn {
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, transform 0.1s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.05);
+}
+
+.theme-btn.active {
+  border-color: var(--text-color);
+}
+
+.history-item {
+  background-color: var(--accent-light);
+  border-color: var(--sidebar-border);
+  transition: background-color 0.2s ease;
+}
+
+.history-item:hover {
+  background-color: var(--bg-color);
+}

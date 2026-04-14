@@ -1,11 +1,14 @@
-// 加载模块css
 require('./css/dialog.css')
-// 加载模板
 var html = require('./tmpl/dialog.html')
 
 /* eslint-disable no-undef */
-module.exports = function () {
+module.exports = function (customImgSrc) {
   var $dialog = $(html).clone()
+  
+  if (customImgSrc) {
+    $dialog.find('.img').attr('src', customImgSrc)
+  }
+  
   $dialog.find('.close').on('click', function () {
     $dialog.fadeOut(function () {
       $(this).remove()
