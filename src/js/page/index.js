@@ -8,6 +8,8 @@ require('../../css/page/index.less')
 /* eslint-disable no-undef */
 var DEFAULT_TEXT = '这是由js生成的一句话。'
 
+var originalPageImgSrc = null
+
 function getStorageKey(key) {
   return 'customizer_' + key
 }
@@ -42,15 +44,26 @@ function getCurrentState() {
   return {
     theme: getFromStorage('theme', 'default'),
     text: getFromStorage('text', DEFAULT_TEXT),
-    pageImg: getFromStorage('pageImg', currentPageImg),
-    dialogImg: getFromStorage('dialogImg', null),
+    pageImg: hasUserModified('pageImg') ? getFromStorage('pageImg', null) : null,
+    dialogImg: hasUserModified('dialogImg') ? getFromStorage('dialogImg', null) : null,
+    isDefault: !hasUserModified('theme') && !hasUserModified('text') && !hasUserModified('pageImg') && !hasUserModified('dialogImg'),
     timestamp: Date.now()
   }
 }
 
 function saveToHistory(state) {
   var history = getFromStorage('history', [])
-  history.unshift(state)
+  
+  var historyEntry = {
+    theme: state.theme,
+    text: state.text,
+    pageImg: state.pageImg,
+    dialogImg: state.dialogImg,
+    isDefault: state.isDefault,
+    timestamp: state.timestamp || Date.now()
+  }
+  
+  history.unshift(historyEntry)
   if (history.length > 20) {
     history = history.slice(0, 20)
   }
@@ -59,6 +72,11 @@ function saveToHistory(state) {
 }
 
 function applyState(state) {
+  if (state.isDefault) {
+    resetAllToDefault()
+    return
+  }
+  
   if (state.theme) {
     setTheme(state.theme)
   }
@@ -67,16 +85,24 @@ function applyState(state) {
   }
   if (state.pageImg) {
     updatePageImage(state.pageImg)
+  } else if (state.pageImg === null && originalPageImgSrc) {
+    resetPageImageToDefault()
+  }
+  if (state.dialogImg) {
+    updateDialogImage(state.dialogImg)
+  } else if (state.dialogImg === null) {
+    resetDialogImageToDefault()
   }
 }
 
 function setTheme(theme) {
   if (theme === 'default') {
     $('html').removeAttr('data-theme')
+    localStorage.removeItem(getStorageKey('theme'))
   } else {
     $('html').attr('data-theme', theme)
+    saveToStorage('theme', theme)
   }
-  saveToStorage('theme', theme)
   updateThemeButtons(theme)
 }
 
@@ -96,6 +122,17 @@ function updateText(text) {
   $('#textInput').val(text)
 }
 
+function resetTextToDefault() {
+  var $text = $('.text')
+  if ($text.length === 0) {
+    $('.g-bd').append('<p class="text">' + DEFAULT_TEXT + '</p>')
+  } else {
+    $text.text(DEFAULT_TEXT)
+  }
+  localStorage.removeItem(getStorageKey('text'))
+  $('#textInput').val(DEFAULT_TEXT)
+}
+
 function updatePageImage(imgSrc) {
   var $img = $('.g-bd .img img')
   if ($img.length === 0) {
@@ -106,8 +143,44 @@ function updatePageImage(imgSrc) {
   saveToStorage('pageImg', imgSrc)
 }
 
+function resetPageImageToDefault() {
+  if (originalPageImgSrc) {
+    var $img = $('.g-bd .img img')
+    if ($img.length === 0) {
+      $('.g-bd').append('<p class="img"><img src="' + originalPageImgSrc + '" alt=""></p>')
+    } else {
+      $img.attr('src', originalPageImgSrc)
+    }
+  }
+  localStorage.removeItem(getStorageKey('pageImg'))
+  $('#pageImgPreview').hide()
+  $('#pageImgInput').removeData('imgSrc')
+  $('#pageImgName').text('默认图片')
+}
+
 function updateDialogImage(imgSrc) {
   saveToStorage('dialogImg', imgSrc)
+}
+
+function resetDialogImageToDefault() {
+  localStorage.removeItem(getStorageKey('dialogImg'))
+  $('#dialogImgPreview').hide()
+  $('#dialogImgInput').removeData('imgSrc')
+  $('#dialogImgName').text('默认图片')
+}
+
+function resetAllToDefault() {
+  localStorage.removeItem(getStorageKey('theme'))
+  localStorage.removeItem(getStorageKey('text'))
+  localStorage.removeItem(getStorageKey('pageImg'))
+  localStorage.removeItem(getStorageKey('dialogImg'))
+  
+  $('html').removeAttr('data-theme')
+  updateThemeButtons('default')
+  
+  resetTextToDefault()
+  resetPageImageToDefault()
+  resetDialogImageToDefault()
 }
 
 function getFileNameFromSrc(src) {
@@ -134,21 +207,32 @@ function renderHistory() {
   var html = ''
   
   history.forEach(function(item, index) {
-    var isActive = item.text === currentState.text && 
-                   item.pageImg === currentState.pageImg
+    var isActive = false
+    if (item.isDefault && currentState.isDefault) {
+      isActive = true
+    } else if (!item.isDefault && !currentState.isDefault) {
+      isActive = item.text === currentState.text && 
+                 item.pageImg === currentState.pageImg &&
+                 item.dialogImg === currentState.dialogImg &&
+                 item.theme === currentState.theme
+    }
     
     var preview = ''
-    if (item.text && item.text !== DEFAULT_TEXT) {
-      preview += '文字: ' + item.text.substring(0, 20) + (item.text.length > 20 ? '...' : '') + ' '
-    }
-    if (item.pageImg) {
-      preview += '[页面图] '
-    }
-    if (item.dialogImg) {
-      preview += '[弹窗图]'
-    }
-    if (!preview) {
+    if (item.isDefault) {
       preview = '默认状态'
+    } else {
+      if (item.text && item.text !== DEFAULT_TEXT) {
+        preview += '文字: ' + item.text.substring(0, 20) + (item.text.length > 20 ? '...' : '') + ' '
+      }
+      if (item.pageImg) {
+        preview += '[页面图] '
+      }
+      if (item.dialogImg) {
+        preview += '[弹窗图]'
+      }
+      if (!preview) {
+        preview = '主题: ' + (item.theme || '默认')
+      }
     }
     
     var date = new Date(item.timestamp)
@@ -167,9 +251,6 @@ function renderHistory() {
     var historyItem = history[index]
     if (historyItem) {
       applyState(historyItem)
-      if (historyItem.dialogImg) {
-        updateDialogImage(historyItem.dialogImg)
-      }
       renderHistory()
     }
   })
@@ -198,6 +279,7 @@ function createSidebar() {
   sidebarHtml += '<textarea id="textInput" placeholder="输入要修改的文字..."></textarea>'
   sidebarHtml += '</div>'
   sidebarHtml += '<button class="action-btn" id="applyTextBtn">应用文字</button>'
+  sidebarHtml += '<button class="action-btn secondary" id="resetTextBtn">恢复默认</button>'
   sidebarHtml += '</div>'
   
   sidebarHtml += '<div class="sidebar-section">'
@@ -256,7 +338,7 @@ function createSidebar() {
     saveToHistory(getCurrentState())
   })
   
-  $('#textInput').val(getFromStorage('text', DEFAULT_TEXT))
+  $('#textInput').val(hasUserModified('text') ? getFromStorage('text', DEFAULT_TEXT) : DEFAULT_TEXT)
   
   $('#applyTextBtn').on('click', function() {
     var newText = $('#textInput').val()
@@ -264,6 +346,11 @@ function createSidebar() {
       updateText(newText)
       saveToHistory(getCurrentState())
     }
+  })
+  
+  $('#resetTextBtn').on('click', function() {
+    resetTextToDefault()
+    saveToHistory(getCurrentState())
   })
   
   $('#pageImgBtn').on('click', function() {
@@ -293,15 +380,8 @@ function createSidebar() {
   })
   
   $('#resetPageImgBtn').on('click', function() {
-    var $originalImg = $('.g-bd .img img')
-    if ($originalImg.length > 0) {
-      var originalSrc = $originalImg.attr('src')
-      localStorage.removeItem(getStorageKey('pageImg'))
-      $('#pageImgPreview').hide()
-      $('#pageImgInput').removeData('imgSrc')
-      $('#pageImgName').text('默认图片')
-      saveToHistory(getCurrentState())
-    }
+    resetPageImageToDefault()
+    saveToHistory(getCurrentState())
   })
   
   $('#dialogImgBtn').on('click', function() {
@@ -331,49 +411,48 @@ function createSidebar() {
   })
   
   $('#resetDialogImgBtn').on('click', function() {
-    localStorage.removeItem(getStorageKey('dialogImg'))
-    $('#dialogImgPreview').hide()
-    $('#dialogImgInput').removeData('imgSrc')
-    $('#dialogImgName').text('默认图片')
+    resetDialogImageToDefault()
     saveToHistory(getCurrentState())
   })
   
   $('#resetAllBtn').on('click', function() {
-    localStorage.removeItem(getStorageKey('theme'))
-    localStorage.removeItem(getStorageKey('text'))
-    localStorage.removeItem(getStorageKey('pageImg'))
-    localStorage.removeItem(getStorageKey('dialogImg'))
-    
-    setTheme('default')
-    
-    var $originalImg = $('.g-bd .img img')
-    if ($originalImg.length > 0) {
-      var originalSrc = $originalImg.attr('src')
-    }
-    
-    $('.text').text(DEFAULT_TEXT)
-    $('#textInput').val(DEFAULT_TEXT)
-    
-    $('#pageImgPreview').hide()
-    $('#dialogImgPreview').hide()
-    $('#pageImgName').text('默认图片')
-    $('#dialogImgName').text('默认图片')
-    
+    resetAllToDefault()
     saveToHistory(getCurrentState())
   })
 }
 
 $(function() {
+  var $pageImg = $('.g-bd .img img')
+  if ($pageImg.length > 0) {
+    originalPageImgSrc = $pageImg.attr('src')
+  }
+  
   createSidebar()
   
-  var savedTheme = getFromStorage('theme', 'default')
-  setTheme(savedTheme)
+  var savedTheme = getFromStorage('theme', null)
+  if (savedTheme) {
+    setTheme(savedTheme)
+  } else {
+    updateThemeButtons('default')
+  }
   
   var savedText = getFromStorage('text', null)
   if (savedText) {
     updateText(savedText)
   } else {
     $('.g-bd').append('<p class="text">' + DEFAULT_TEXT + '</p>')
+  }
+  
+  var savedPageImg = getFromStorage('pageImg', null)
+  if (savedPageImg && originalPageImgSrc) {
+    updatePageImage(savedPageImg)
+  }
+  
+  if (hasUserModified('pageImg')) {
+    $('#pageImgName').text(getFileNameFromSrc(getFromStorage('pageImg', null)))
+  }
+  if (hasUserModified('dialogImg')) {
+    $('#dialogImgName').text(getFileNameFromSrc(getFromStorage('dialogImg', null)))
   }
   
   renderHistory()
