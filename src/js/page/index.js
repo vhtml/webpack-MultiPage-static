@@ -7,8 +7,6 @@ require('../../css/page/index.less')
 
 /* eslint-disable no-undef */
 var DEFAULT_TEXT = '这是由js生成的一句话。'
-var DEFAULT_PAGE_IMG = '../img/4.png'
-var DEFAULT_DIALOG_IMG = '../img/1.png'
 
 function getStorageKey(key) {
   return 'customizer_' + key
@@ -30,12 +28,22 @@ function getFromStorage(key, defaultValue) {
   return defaultValue
 }
 
+function hasUserModified(key) {
+  return localStorage.getItem(getStorageKey(key)) !== null
+}
+
 function getCurrentState() {
+  var currentPageImg = null
+  var $existingImg = $('.g-bd .img img')
+  if ($existingImg.length > 0) {
+    currentPageImg = $existingImg.attr('src')
+  }
+  
   return {
     theme: getFromStorage('theme', 'default'),
     text: getFromStorage('text', DEFAULT_TEXT),
-    pageImg: getFromStorage('pageImg', DEFAULT_PAGE_IMG),
-    dialogImg: getFromStorage('dialogImg', DEFAULT_DIALOG_IMG),
+    pageImg: getFromStorage('pageImg', currentPageImg),
+    dialogImg: getFromStorage('dialogImg', null),
     timestamp: Date.now()
   }
 }
@@ -59,9 +67,6 @@ function applyState(state) {
   }
   if (state.pageImg) {
     updatePageImage(state.pageImg)
-  }
-  if (state.dialogImg) {
-    updateDialogImage(state.dialogImg)
   }
 }
 
@@ -99,15 +104,16 @@ function updatePageImage(imgSrc) {
   }
   $img.attr('src', imgSrc)
   saveToStorage('pageImg', imgSrc)
-  $('#pageImgName').text(imgSrc === DEFAULT_PAGE_IMG ? '默认图片' : getFileNameFromSrc(imgSrc))
 }
 
 function updateDialogImage(imgSrc) {
   saveToStorage('dialogImg', imgSrc)
-  $('#dialogImgName').text(imgSrc === DEFAULT_DIALOG_IMG ? '默认图片' : getFileNameFromSrc(imgSrc))
 }
 
 function getFileNameFromSrc(src) {
+  if (!src) {
+    return '默认图片'
+  }
   if (src.indexOf('base64') !== -1) {
     return '已上传图片'
   }
@@ -129,17 +135,16 @@ function renderHistory() {
   
   history.forEach(function(item, index) {
     var isActive = item.text === currentState.text && 
-                   item.pageImg === currentState.pageImg && 
-                   item.dialogImg === currentState.dialogImg
+                   item.pageImg === currentState.pageImg
     
     var preview = ''
     if (item.text && item.text !== DEFAULT_TEXT) {
       preview += '文字: ' + item.text.substring(0, 20) + (item.text.length > 20 ? '...' : '') + ' '
     }
-    if (item.pageImg && item.pageImg !== DEFAULT_PAGE_IMG) {
+    if (item.pageImg) {
       preview += '[页面图] '
     }
-    if (item.dialogImg && item.dialogImg !== DEFAULT_DIALOG_IMG) {
+    if (item.dialogImg) {
       preview += '[弹窗图]'
     }
     if (!preview) {
@@ -162,6 +167,9 @@ function renderHistory() {
     var historyItem = history[index]
     if (historyItem) {
       applyState(historyItem)
+      if (historyItem.dialogImg) {
+        updateDialogImage(historyItem.dialogImg)
+      }
       renderHistory()
     }
   })
@@ -285,10 +293,15 @@ function createSidebar() {
   })
   
   $('#resetPageImgBtn').on('click', function() {
-    updatePageImage(DEFAULT_PAGE_IMG)
-    $('#pageImgPreview').hide()
-    $('#pageImgInput').removeData('imgSrc')
-    saveToHistory(getCurrentState())
+    var $originalImg = $('.g-bd .img img')
+    if ($originalImg.length > 0) {
+      var originalSrc = $originalImg.attr('src')
+      localStorage.removeItem(getStorageKey('pageImg'))
+      $('#pageImgPreview').hide()
+      $('#pageImgInput').removeData('imgSrc')
+      $('#pageImgName').text('默认图片')
+      saveToHistory(getCurrentState())
+    }
   })
   
   $('#dialogImgBtn').on('click', function() {
@@ -318,39 +331,57 @@ function createSidebar() {
   })
   
   $('#resetDialogImgBtn').on('click', function() {
-    updateDialogImage(DEFAULT_DIALOG_IMG)
+    localStorage.removeItem(getStorageKey('dialogImg'))
     $('#dialogImgPreview').hide()
     $('#dialogImgInput').removeData('imgSrc')
+    $('#dialogImgName').text('默认图片')
     saveToHistory(getCurrentState())
   })
   
   $('#resetAllBtn').on('click', function() {
-    var defaultState = {
-      theme: 'default',
-      text: DEFAULT_TEXT,
-      pageImg: DEFAULT_PAGE_IMG,
-      dialogImg: DEFAULT_DIALOG_IMG,
-      timestamp: Date.now()
+    localStorage.removeItem(getStorageKey('theme'))
+    localStorage.removeItem(getStorageKey('text'))
+    localStorage.removeItem(getStorageKey('pageImg'))
+    localStorage.removeItem(getStorageKey('dialogImg'))
+    
+    setTheme('default')
+    
+    var $originalImg = $('.g-bd .img img')
+    if ($originalImg.length > 0) {
+      var originalSrc = $originalImg.attr('src')
     }
-    applyState(defaultState)
+    
+    $('.text').text(DEFAULT_TEXT)
+    $('#textInput').val(DEFAULT_TEXT)
+    
     $('#pageImgPreview').hide()
     $('#dialogImgPreview').hide()
-    saveToHistory(defaultState)
+    $('#pageImgName').text('默认图片')
+    $('#dialogImgName').text('默认图片')
+    
+    saveToHistory(getCurrentState())
   })
 }
 
 $(function() {
   createSidebar()
   
-  var savedState = getCurrentState()
-  applyState(savedState)
+  var savedTheme = getFromStorage('theme', 'default')
+  setTheme(savedTheme)
+  
+  var savedText = getFromStorage('text', null)
+  if (savedText) {
+    updateText(savedText)
+  } else {
+    $('.g-bd').append('<p class="text">' + DEFAULT_TEXT + '</p>')
+  }
   
   renderHistory()
   
   $('.btn').click(function () {
     require.ensure(['../components/dialog/index.js'], function (require) {
       var Dialog = require('../components/dialog/index.js')
-      var dialogImg = getFromStorage('dialogImg', DEFAULT_DIALOG_IMG)
+      var dialogImg = getFromStorage('dialogImg', null)
       new Dialog(dialogImg)
     })
   })
